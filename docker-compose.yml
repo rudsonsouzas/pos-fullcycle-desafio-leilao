@@ -25,8 +25,21 @@ services:
     networks:
       - localNetwork
 
+  mongodb_test:
+    image: mongo:latest
+    container_name: mongodb_test
+    ports:
+      - "27018:27017" # Use a different port to avoid conflicts with development DB
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+    volumes:
+      - mongodb_test_data:/data/db
+
 volumes:
   mongo-data:
+    driver: local
+  mongodb_test_data:
     driver: local
 
 networks:
