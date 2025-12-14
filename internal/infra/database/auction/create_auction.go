@@ -5,6 +5,8 @@ import (
 	"fullcycle-auction_go/configuration/logger"
 	"fullcycle-auction_go/internal/entity/auction_entity"
 	"fullcycle-auction_go/internal/internal_error"
+	"os"
+	"time"
 
 	"go.mongodb.org/mongo-driver/mongo"
 )
@@ -47,4 +49,13 @@ func (ar *AuctionRepository) CreateAuction(
 	}
 
 	return nil
+}
+
+func getAuctionInterval() time.Duration {
+	auctionInterval := os.Getenv("AUCTION_INTERVAL")
+	duration, err := time.ParseDuration(auctionInterval)
+	if err != nil {
+		return time.Minute * 5
+	}
+	return duration
 }
